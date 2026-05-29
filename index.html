@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>射手座満月からのメッセージ</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for a mystical typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif-jp': ['"Noto Serif JP"', 'serif'],
+                        'cinzel': ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        'midnight': '#0f172a',
+                        'starlight': '#e2e8f0',
+                        'sagittarius-gold': '#d4af37',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 3s ease-in-out infinite alternate',
+                        'fade-in': 'fadeIn 1.5s ease-out forwards',
+                        'star-twinkle': 'twinkle 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px rgba(212, 175, 55, 0.2)' },
+                            '100%': { boxShadow: '0 0 30px rgba(212, 175, 55, 0.6)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        twinkle: {
+                            '0%, 100%': { opacity: '0.3' },
+                            '50%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom CSS for particle background and specific effects */
+        body {
+            background-color: #050b14;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+            /* Starry background fallback */
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px),
+                radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 30px);
+            background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px; 
+            background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+        }
+
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            top: 0;
+            left: 0;
+        }
+
+        /* The Moon */
+        .moon-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 0 auto;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 50px #fff,
+                inset 10px 0 30px rgba(255, 255, 255, 0.8),
+                inset -10px 0 30px rgba(0, 0, 0, 0.5);
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="250" height="250" viewBox="0 0 250 250"><circle cx="125" cy="125" r="125" fill="%23fcfcfa"/><circle cx="80" cy="70" r="30" fill="%23e0e0dc" opacity="0.6"/><circle cx="150" cy="160" r="40" fill="%23e0e0dc" opacity="0.4"/><circle cx="180" cy="90" r="20" fill="%23e0e0dc" opacity="0.5"/><circle cx="90" cy="180" r="25" fill="%23e0e0dc" opacity="0.4"/><circle cx="120" cy="120" r="15" fill="%23e0e0dc" opacity="0.3"/></svg>') no-repeat center center;
+            background-size: cover;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        .moon-container:hover {
+            box-shadow: 
+                0 0 80px #fff,
+                inset 10px 0 40px rgba(255, 255, 255, 0.9),
+                inset -10px 0 40px rgba(0, 0, 0, 0.6);
+            transform: scale(1.05);
+        }
+
+        /* Constellation lines */
+        .constellation {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Sign Selector */
+        .sign-selector {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .sign-button {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sign-button:hover, .sign-button.active {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: #d4af37;
+            color: #fde047;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Message Card */
+        .message-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            display: none; /* Hidden by default */
+            transform: translateY(20px);
+            opacity: 0;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .message-card.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Shooting star effect */
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, rgba(255,255,255,1), rgba(255,255,255,0));
+            transform: rotate(45deg);
+            opacity: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes shootingStarAnim {
+            0% { transform: rotate(45deg) translateY(-100px); opacity: 1; }
+            100% { transform: rotate(45deg) translateY(1000px); opacity: 0; }
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #d4af37, #fde047, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="font-serif-jp min-h-screen flex flex-col items-center justify-center relative selection:bg-sagittarius-gold selection:text-midnight">
+
+    <!-- Particles.js container for interactive stardust -->
+    <div id="particles-js"></div>
+
+    <!-- Shooting star container -->
+    <div id="shooting-stars-container" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Main Content Container -->
+    <main class="relative z-20 container mx-auto px-4 py-12 flex flex-col items-center justify-center min-h-screen text-center">
+        
+        <!-- Header Section -->
+        <div class="mb-8 animate-fade-in" style="animation-delay: 0.2s;">
+            <p class="font-cinzel text-sagittarius-gold tracking-widest text-sm md:text-base mb-2 uppercase">May 31</p>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-wider text-starlight drop-shadow-lg">
+                射手座満月の<br class="md:hidden">メッセージ
+            </h1>
+            <p class="text-gray-400 text-sm md:text-base max-w-lg mx-auto leading-relaxed mb-6">
+                広がる宇宙からの導き。<br>
+                ご自身の星座を選び、満月に触れて<br>魂が求める真実へのメッセージを受け取ってください。
+            </p>
+        </div>
+
+        <!-- Zodiac Sign Selector -->
+        <div class="sign-selector animate-fade-in" style="animation-delay: 0.4s;" id="sign-buttons">
+            <button class="sign-button" data-sign="Aries" onclick="selectSign('Aries')">♈ 牡羊座</button>
+            <button class="sign-button" data-sign="Taurus" onclick="selectSign('Taurus')">♉ 牡牛座</button>
+            <button class="sign-button" data-sign="Gemini" onclick="selectSign('Gemini')">♊ 双子座</button>
+            <button class="sign-button" data-sign="Cancer" onclick="selectSign('Cancer')">♋ 蟹座</button>
+            <button class="sign-button" data-sign="Leo" onclick="selectSign('Leo')">♌ 獅子座</button>
+            <button class="sign-button" data-sign="Virgo" onclick="selectSign('Virgo')">♍ 乙女座</button>
+            <button class="sign-button" data-sign="Libra" onclick="selectSign('Libra')">♎ 天秤座</button>
+            <button class="sign-button" data-sign="Scorpio" onclick="selectSign('Scorpio')">♏ 蠍座</button>
+            <button class="sign-button" data-sign="Sagittarius" onclick="selectSign('Sagittarius')">♐ 射手座</button>
+            <button class="sign-button" data-sign="Capricorn" onclick="selectSign('Capricorn')">♑ 山羊座</button>
+            <button class="sign-button" data-sign="Aquarius" onclick="selectSign('Aquarius')">♒ 水瓶座</button>
+            <button class="sign-button" data-sign="Pisces" onclick="selectSign('Pisces')">♓ 魚座</button>
+        </div>
+
+        <!-- Interactive Moon Element -->
+        <div class="relative w-full max-w-md mx-auto mb-16 animate-float" id="moon-section" style="display: none;">
+            <!-- Decorative Constellation Overlay (Sagittarius inspired) -->
+            <svg class="constellation" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#d4af37" stroke-width="1.5" fill="none" opacity="0.6">
+                    <!-- Bow and Arrow abstracted representation -->
+                    <line x1="200" y1="100" x2="100" y2="200" />
+                    <line x1="100" y1="200" x2="200" y2="300" />
+                    <line x1="150" y1="200" x2="300" y2="100" />
+                    <line x1="220" y1="150" x2="280" y2="210" />
+                    <circle cx="200" cy="100" r="3" fill="#fff" class="animate-star-twinkle" />
+                    <circle cx="100" cy="200" r="4" fill="#fff" class="animate-star-twinkle" style="animation-delay: 0.5s;" />
+                    <circle cx="200" cy="300" r="3" fill="#fff" class="animate-star-twinkle" style="animation-delay: 1s;" />
+                    <circle cx="150" cy="200" r="2" fill="#fff" class="animate-star-twinkle" style="animation-delay: 1.5s;" />
+                    <circle cx="300" cy="100" r="5" fill="#fff" class="animate-star-twinkle" style="animation-delay: 0.2s;" />
+                </g>
+            </svg>
+
+            <!-- The Clickable Moon -->
+            <div id="moon-trigger" class="moon-container flex items-center justify-center animate-glow relative z-10" onclick="receiveMessage()" role="button" tabindex="0" aria-label="満月をタップしてメッセージを受け取る">
+                <span id="click-prompt" class="absolute bg-midnight/60 text-sagittarius-gold px-4 py-2 rounded-full text-sm tracking-wider font-cinzel backdrop-blur-sm border border-sagittarius-gold/30 opacity-80 transition-opacity group-hover:opacity-100 cursor-pointer pointer-events-none">
+                    TOUCH THE MOON
+                </span>
+            </div>
+        </div>
+
+        <!-- Message Display Area -->
+        <div id="message-container" class="message-card w-full max-w-3xl mx-auto p-8 md:p-12 rounded-2xl shadow-2xl relative overflow-hidden">
+            <!-- Decorative corners -->
+            <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-sagittarius-gold opacity-50 m-4 rounded-tl-lg"></div>
+            <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-sagittarius-gold opacity-50 m-4 rounded-tr-lg"></div>
+            <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-sagittarius-gold opacity-50 m-4 rounded-bl-lg"></div>
+            <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-sagittarius-gold opacity-50 m-4 rounded-br-lg"></div>
+
+            <div class="mb-4">
+                <i class="fa-solid fa-meteor text-3xl text-sagittarius-gold opacity-80 mb-2"></i>
+                <h2 class="text-xl md:text-2xl font-bold text-starlight tracking-widest mb-1">あなたへの啓示</h2>
+                <div class="w-16 h-px bg-gradient-to-r from-transparent via-sagittarius-gold to-transparent mx-auto"></div>
+            </div>
+
+            <!-- Dynamic Message Content -->
+            <div class="py-6 min-h-[200px] flex flex-col justify-center">
+                <h3 id="message-title" class="text-xl md:text-2xl text-gradient font-bold mb-4 tracking-wider"></h3>
+                <p id="message-body" class="text-base md:text-lg text-gray-200 leading-relaxed whitespace-pre-line font-medium text-left inline-block"></p>
+                <p id="message-action" class="mt-6 text-sm md:text-base text-sagittarius-gold/80 italic"></p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="resetSelection()" class="px-6 py-3 bg-transparent border border-sagittarius-gold text-sagittarius-gold hover:bg-sagittarius-gold hover:text-midnight transition-colors duration-300 rounded-full font-cinzel tracking-wider text-sm flex items-center gap-2 group">
+                    <i class="fa-solid fa-redo group-hover:-rotate-180 transition-transform duration-500"></i>
+                    CHOOSE ANOTHER SIGN
+                </button>
+                <button onclick="shareMessage()" class="px-6 py-3 bg-sagittarius-gold text-midnight hover:bg-yellow-400 transition-colors duration-300 rounded-full font-bold tracking-wider text-sm flex items-center gap-2 shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                    <i class="fa-brands fa-twitter"></i>
+                    SHARE
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="absolute bottom-4 left-0 w-full text-center z-20 pb-4">
+        <p class="text-xs text-gray-500 font-cinzel tracking-widest">
+            <i class="fa-solid fa-moon mr-1"></i> SAGITTARIUS FULL MOON 
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <!-- Include particles.js for background effect -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <script>
+        // 12星座別メッセージデータ
+        const zodiacMessages = {
+          "Aries": "今、あなたの内なる情熱が、遠い理想の地へと向かって大きく羽根を広げています。これまで誰かを癒すために注いできたエネルギーが、今度はあなた自身を新しい探求の旅へと誘っているのですね。未知の分野への学びや、少し高い目標を設定することで、魂が歓喜する感覚を味わえるでしょう。どうか、ご自身の直感と冒険心を信じて、伸びやかに矢を放ってくださいませ。",
+          "Taurus": "心の深い部分で、他者との豊かで親密な結びつきが育まれているのを感じる時です。あなたが大切に育ててきた関係性が、より強固で安心できるものへと成熟を迎えています。この満月は、一人で抱え込まず、信頼できる誰かと深く分かち合うことの喜びを教えてくれます。目に見えないギフトを受け取ることをご自身に許し、豊かな循環の中に身を委ねてみてくださいね。",
+          "Gemini": "素晴らしいご縁や、心を大きく揺さぶるような出会いが花開くタイミングです。あなたが真摯に向き合ってきたクライアント様やパートナーとの関係が、一つの美しい完成の形を見せてくれるでしょう。自分とは異なる価値観を持つ相手こそが、あなたの世界を広げる鏡となります。心を開いて対話を楽しむことで、新しいステージへの扉が軽やかに開いていくはずです。",
+          "Cancer": "日々の献身的なお働きや、生活を整えるルーティンの中で、確かな実りを感じられる時です。他者を思いやるあまり、ご自身のことを後回しにしていませんでしたか？この満月は、あなたの心身の健やかさこそが、一番の癒しの源泉であると伝えています。どうかご自身を慈しむ時間を持ち、環境を整えることで、さらに澄んだエネルギーを周りへと広げていってくださいませ。",
+          "Leo": "あなたの内なる創造性と、純粋な喜びがスポットライトを浴びて輝き出します。誰かのためではなく、ただ「自分が楽しいから」という理由で始めたことが、結果的に周囲の人々をも明るく照らしていることに気づくでしょう。遊び心やロマンス、心ときめく表現活動を存分に楽しんでください。あなたのその輝く笑顔こそが、最高の癒しとなるのです。",
+          "Virgo": "心から安心できる居場所や、あなた自身の基盤となる場所が、温かな光に包まれています。これまで丁寧に整えてきたプライベートな空間や、家族、心の拠り所となるコミュニティでの絆が、確かな実りを結んでいるのですね。外の世界でどれほど活躍しても、帰るべき美しい帰港地があることの喜びを深く味わい、心ゆくまで羽を休めてくださいませ。",
+          "Libra": "好奇心の赴くままに広げてきた学びや、軽やかなコミュニケーションが、素晴らしい形となってあなたを導いています。何気ない会話や、ふと目にした言葉の中に、これからの活動を飛躍させる大切なメッセージが隠されているかもしれません。インスピレーションを言葉にして発信することで、あなたの美しい世界観に共鳴する人々と、風のように爽やかにつながっていけるでしょう。",
+          "Scorpio": "あなたがこれまで培ってきた才能や価値観が、確かな豊かさとなって実を結ぶ時を迎えています。ご自身が提供している癒しの力やサービスが、本当にふさわしい対価と感謝を受け取る準備が整いました。どうぞ、ご自分の価値を低く見積もることなく、堂々とその素晴らしい恵みを受け取ってください。満ち足りた豊かさが、さらなる深い癒しを生み出します。",
+          "Sagittarius": "ご自身の星座で迎える特別な満月ですね。これまで目指してきた高い理想や、信念の矢が、見事に的を射抜こうとしています。一つの集大成を迎え、本来ののびのびとしたあなたらしさが最高潮に輝く時です。過去の枠組みを軽やかに飛び越え、新しいセルフイメージを纏うことを楽しんでください。広大な宇宙は、あなたのさらなる飛躍を祝福しています。",
+          "Capricorn": "心の奥深く、静寂の海の中で、大きな手放しと浄化が起こっています。無意識のうちに背負っていた責任や、もう不要になった古い価値観が、満月の光に溶けていくのを感じるでしょう。今は無理に前進しようとせず、たっぷりと休息をとり、一人の静かな時間を味わうことが何より大切です。浄化の先には、より軽やかで美しい新たなスタートが待っていますよ。",
+          "Aquarius": "あなたが描く未来のビジョンを分かち合える、素晴らしい仲間たちとの絆が実る時です。同じ志を持つネットワークやコミュニティの中で、あなたの個性的なアイデアが光り輝き、多くの賛同を得られるでしょう。個でありながらも、全体と美しく調和する喜びを味わってください。希望に満ちた未来の青写真を、仲間たちと共に自由に描き出していきましょう。",
+          "Pisces": "社会的な役割や、セラピストとしてのキャリアにおいて、一つの輝かしい達成感を得られるタイミングです。あなたがこれまで真摯に積み重ねてきた努力が認められ、より広い舞台へと導かれる兆しがあります。この満月は、ご自身の能力を惜しみなく世界へ向けて表現することを促しています。どうか自信を持って、その優しくも力強い光を社会の頂点から放ってくださいませ。"
+        };
+
+        const zodiacNames = {
+            "Aries": "牡羊座", "Taurus": "牡牛座", "Gemini": "双子座", "Cancer": "蟹座",
+            "Leo": "獅子座", "Virgo": "乙女座", "Libra": "天秤座", "Scorpio": "蠍座",
+            "Sagittarius": "射手座", "Capricorn": "山羊座", "Aquarius": "水瓶座", "Pisces": "魚座"
+        };
+
+        let currentMessageObj = null;
+        let isAnimating = false;
+        let selectedSign = null;
+
+        function selectSign(sign) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.sign-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            const activeBtn = document.querySelector(`.sign-button[data-sign="${sign}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+            
+            selectedSign = sign;
+
+            // Show moon section with animation
+            const moonSection = document.getElementById('moon-section');
+            moonSection.style.display = 'block';
+            
+            // Scroll to moon
+            setTimeout(() => {
+                moonSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+
+            // Ensure message is hidden when a new sign is selected
+            const messageContainer = document.getElementById('message-container');
+            messageContainer.classList.remove('show');
+            setTimeout(() => {
+                messageContainer.style.display = 'none';
+            }, 500);
+
+            // Reset moon prompt
+            const clickPrompt = document.getElementById('click-prompt');
+            if (clickPrompt) {
+                clickPrompt.style.display = 'block';
+                setTimeout(() => clickPrompt.style.opacity = '0.8', 50);
+            }
+        }
+
+        function resetSelection() {
+            selectedSign = null;
+            document.querySelectorAll('.sign-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            const messageContainer = document.getElementById('message-container');
+            messageContainer.classList.remove('show');
+            
+            const moonSection = document.getElementById('moon-section');
+            
+            setTimeout(() => {
+                messageContainer.style.display = 'none';
+                moonSection.style.display = 'none';
+                document.getElementById('sign-buttons').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 500);
+        }
+
+        function receiveMessage() {
+            if (isAnimating || !selectedSign) return;
+            isAnimating = true;
+
+            const moonTrigger = document.getElementById('moon-trigger');
+            const clickPrompt = document.getElementById('click-prompt');
+            const messageContainer = document.getElementById('message-container');
+            const titleEl = document.getElementById('message-title');
+            const bodyEl = document.getElementById('message-body');
+            const actionEl = document.getElementById('message-action');
+
+            // Hide prompt
+            if (clickPrompt) {
+                clickPrompt.style.opacity = '0';
+                setTimeout(() => clickPrompt.style.display = 'none', 500);
+            }
+
+            // Animate Moon click
+            moonTrigger.style.transform = 'scale(0.9)';
+            moonTrigger.style.boxShadow = '0 0 100px #d4af37, inset 10px 0 50px rgba(212, 175, 55, 0.8)';
+            
+            // Create shooting stars effect on click
+            createShootingStars(5);
+
+            setTimeout(() => {
+                moonTrigger.style.transform = 'scale(1)';
+                moonTrigger.style.boxShadow = ''; // Reset to class defaults
+
+                // Hide current message if showing
+                if (messageContainer.classList.contains('show')) {
+                    messageContainer.classList.remove('show');
+                    
+                    setTimeout(() => {
+                        updateAndShowMessage();
+                    }, 800); // Wait for fade out
+                } else {
+                    updateAndShowMessage();
+                }
+
+            }, 300);
+
+            function updateAndShowMessage() {
+                // Construct the message object based on selected sign
+                currentMessageObj = {
+                    title: `${zodiacNames[selectedSign]}のあなたへ`,
+                    body: zodiacMessages[selectedSign],
+                    action: "射手座満月の癒しの光が、あなたを包み込みますように。"
+                };
+
+                // Update text
+                titleEl.textContent = currentMessageObj.title;
+                bodyEl.textContent = currentMessageObj.body;
+                actionEl.textContent = currentMessageObj.action;
+
+                // Show message card with animation
+                messageContainer.style.display = 'block';
+                // Trigger reflow
+                void messageContainer.offsetWidth; 
+                messageContainer.classList.add('show');
+                
+                // Scroll slightly to ensure message is visible on small screens
+                setTimeout(() => {
+                    messageContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    isAnimating = false;
+                }, 1000);
+            }
+        }
+
+        function shareMessage() {
+            if (!currentMessageObj) return;
+            
+            const text = `🌕 射手座満月のメッセージを受け取りました。\n\n「${currentMessageObj.title}」\n\nあなたの心にも真実の矢が届きますように🏹✨\n#射手座満月 #満月からのメッセージ #占い`;
+            const url = window.location.href;
+            
+            // Web Share API if available
+            if (navigator.share) {
+                navigator.share({
+                    title: '射手座満月のメッセージ',
+                    text: text,
+                    url: url
+                }).catch(console.error);
+            } else {
+                // Fallback to Twitter intent
+                const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+                window.open(twitterUrl, '_blank');
+            }
+        }
+
+        function createShootingStars(count) {
+            const container = document.getElementById('shooting-stars-container');
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const star = document.createElement('div');
+                    star.className = 'shooting-star';
+                    
+                    // Random start position along the top or right edge
+                    const startX = Math.random() * window.innerWidth;
+                    const startY = Math.random() * (window.innerHeight / 3);
+                    
+                    star.style.left = `${startX}px`;
+                    star.style.top = `${startY - 100}px`;
+                    
+                    // Random duration and delay
+                    const duration = 1 + Math.random() * 1.5;
+                    star.style.animation = `shootingStarAnim ${duration}s linear forwards`;
+                    
+                    container.appendChild(star);
+                    
+                    // Remove after animation
+                    setTimeout(() => {
+                        star.remove();
+                    }, duration * 1000);
+                }, i * 300); // Stagger the stars
+            }
+        }
+
+        // Initialize Particles.js for cosmic background
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS("particles-js", {
+                "particles": {
+                    "number": {
+                        "value": 100,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": ["#ffffff", "#d4af37", "#a0aec0"]
+                    },
+                    "shape": {
+                        "type": "circle",
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 2.5,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 2,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": false
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 0.5,
+                        "direction": "none",
+                        "random": true,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "bubble"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "repulse"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "bubble": {
+                            "distance": 200,
+                            "size": 4,
+                            "duration": 2,
+                            "opacity": 1,
+                            "speed": 3
+                        },
+                        "repulse": {
+                            "distance": 200,
+                            "duration": 0.4
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+
+            // Occasional random shooting star
+            setInterval(() => {
+                if(Math.random() > 0.7) {
+                    createShootingStars(1);
+                }
+            }, 4000);
+            
+            // Allow keyboard activation for accessibility
+            document.getElementById('moon-trigger').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    receiveMessage();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
